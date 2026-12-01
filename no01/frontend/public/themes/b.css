@@ -1,0 +1,13 @@
+/* テーマ b（緑・角は丸く・字は大きめ）。a.css と同じ名前の変数に別の値を入れただけ */
+.a2ui-container{
+  --zy-primary:#3f8f3a;--zy-primary-hover:#2f6f2b;--zy-primary-ink:#fff;
+  --zy-star:#e8590c;--zy-star-off:#e6dccf;--zy-ink:#1f2a1f;--zy-muted:#6a7a66;
+  --zy-card-bg:#fbfff6;--zy-card-border:#b9d6a8;--zy-shadow:0 4px 12px rgba(47,111,43,.18);
+  --zy-radius:18px;--zy-photo-radius:14px;--zy-radius-s:999px;--zy-font-size:17px;--zy-gap:12px;
+  --zy-tag-bg:#e0efd4;--zy-tag-ink:#2f5a2a;--zy-avatar-bg:#bfe0a8;--zy-avatar-ink:#2f5a2a;--zy-photo-bg:#c9d9bf;
+  /* 基本カタログのボタンも同じ主色に */
+  --a2ui-color-primary:var(--zy-primary);--a2ui-color-background:#f7f6f2;
+  --a2ui-button-background:var(--zy-primary);--a2ui-color-on-secondary:#fff;--a2ui-color-secondary-hover:var(--zy-primary-hover);
+  --a2ui-button-border:none;--a2ui-button-border-radius:var(--zy-radius-s);--a2ui-button-font-weight:700;
+  --a2ui-border-radius:0.9rem;--a2ui-font-size:1.08rem;--a2ui-grid-base:0.6rem;
+}

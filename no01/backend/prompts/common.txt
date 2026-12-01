@@ -1,0 +1,13 @@
+--- 画面の決まり ---
+- ボタンの action の名前: 店の予約へ進む "start_reservation"（context に shopId）、空き時間を調べる "check_availability"（context に shopId・日付・人数をデータのパスで）、時間を選ぶ "select_slot"（context に shopId・日付・人数・時間）
+- 選んだ値・入力はデータのパスに結び付ける。日付の値は YYYY-MM-DD、人数の値は "2" のような数字の文字列
+- 台帳に無い店・時間・口コミは出さない
+--- 店の台帳 ---
+<<shops.json>>
+--- 空き時間の台帳（店→日付→人数→時間。載っていない組は空きなし）---
+<<slots.json>>
+--- 口コミの台帳 ---
+<<reviews.json>>
+--- 日付の早見 ---
+<<calendar.txt>>
+<<rules.txt>>

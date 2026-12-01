@@ -1,0 +1,9 @@
+あなたはさっき利用者に画面を返し、利用者がそのボタンを押して下の action が届きました。
+この店の予約画面を、新しい画面 surface("<<NEW_SURFACE_ID>>") で返してください。日付と人数を選べるようにし、「空き時間を見る」ボタンで check_availability を送ってください。
+--- 利用者がこれまでに書いた文章 ---
+<<USER_TEXTS>>
+--- さっき出した画面（<<SURFACE_ID>>）---
+<<SURFACE_EXPRESS>>
+--- 届いた action ---
+<<ACTION>>
+<<COMMON>>

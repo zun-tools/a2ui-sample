@@ -1,0 +1,52 @@
+/* 自作の部品（catalog の ShopCard など）とチャットの枠の見た目。色や角の値は --zy-*（public/themes/a.css・b.css）だけを読む */
+.zy-muted{color:var(--zy-muted);font-size:.85em}
+.zy-stars{display:inline-flex;align-items:center;gap:.4em;line-height:1}
+.zy-stars-track{position:relative;display:inline-block;font-size:1.05em;letter-spacing:.06em}
+.zy-stars-bg{color:var(--zy-star-off)}
+.zy-stars-fg{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--zy-star)}
+.zy-stars-num{font-weight:700;color:var(--zy-ink);font-size:.95em}
+.zy-shopcard{display:flex;flex-direction:column;flex:1 1 auto;width:100%;max-width:380px;min-width:0;background:var(--zy-card-bg);border:1px solid var(--zy-card-border);border-radius:var(--zy-radius);overflow:hidden;box-shadow:var(--zy-shadow);font-size:var(--zy-font-size);color:var(--zy-ink);margin:var(--zy-gap) 0}
+.zy-shopcard-photo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--zy-photo-bg)}
+.zy-shopcard-body{display:flex;flex-direction:column;gap:var(--zy-gap);padding:calc(var(--zy-gap)*1.5)}
+.zy-shopcard-name{font-weight:700;font-size:1.15em}
+.zy-shopcard-rate{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}
+.zy-shopcard-meta{display:flex;gap:.5em}
+.zy-tag{background:var(--zy-tag-bg);color:var(--zy-tag-ink);border-radius:999px;padding:.15em .75em;font-size:.82em}
+.zy-btn{margin-top:.25em;border:0;cursor:pointer;background:var(--zy-primary);color:var(--zy-primary-ink);border-radius:var(--zy-radius-s);padding:.65em 1em;font:inherit;font-weight:700}
+.zy-btn:hover,.zy-chip.is-active{background:var(--zy-primary-hover);color:var(--zy-primary-ink)}
+.zy-review{display:flex;flex-direction:column;gap:var(--zy-gap);background:var(--zy-card-bg);border:1px solid var(--zy-card-border);border-radius:var(--zy-radius);padding:calc(var(--zy-gap)*1.5);box-shadow:var(--zy-shadow);font-size:var(--zy-font-size);color:var(--zy-ink);margin:var(--zy-gap) 0;overflow:hidden}
+.zy-review-head{display:flex;align-items:center;gap:.8em}
+.zy-avatar{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:2.4em;border-radius:50%;background:var(--zy-avatar-bg);color:var(--zy-avatar-ink);font-weight:700}
+.zy-review-who{display:flex;flex-direction:column;flex:1}
+.zy-review-author{font-weight:700}
+.zy-review-text{margin:0;line-height:1.6}
+.zy-review-photo{display:block;width:260px;max-width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--zy-photo-radius);background:var(--zy-photo-bg)}
+.zy-tabs{display:inline-flex;gap:4px;background:var(--zy-tag-bg);border-radius:var(--zy-radius-s);padding:4px;margin:var(--zy-gap) 0;font-size:var(--zy-font-size)}
+.zy-tab{border:0;background:transparent;cursor:pointer;font:inherit;color:var(--zy-tag-ink);padding:.45em 1.1em;border-radius:calc(var(--zy-radius-s) - 2px)}
+.zy-tab.is-active{background:var(--zy-primary);color:var(--zy-primary-ink);font-weight:700}
+.zy-chips{display:flex;flex-wrap:wrap;gap:.6em;margin:var(--zy-gap) 0;font-size:var(--zy-font-size)}
+.zy-chip{cursor:pointer;font:inherit;font-weight:700;background:var(--zy-card-bg);color:var(--zy-primary);border:2px solid var(--zy-primary);border-radius:999px;padding:.5em 1.3em}
+.zy-chip:hover{background:var(--zy-primary-hover);color:var(--zy-primary-ink);border-color:var(--zy-primary-hover)}
+.zy-cchips-wrap{margin:var(--zy-gap) 0;font-size:var(--zy-font-size)}
+.zy-cchips-label{font-weight:700;color:var(--zy-ink);margin-bottom:.2em}
+.zy-cchip{cursor:pointer;font:inherit;font-weight:700;background:var(--zy-card-bg);color:var(--zy-primary);border:2px solid var(--zy-primary);border-radius:999px;padding:.5em 1.3em}
+.zy-cchip:hover,.zy-cchip.is-active{background:var(--zy-primary);color:var(--zy-primary-ink);border-color:var(--zy-primary)}
+/* チャットの枠（A2UI の画面の外） */
+body{margin:0;background:#f7f6f2;font-family:sans-serif;color:#222}
+#chat-band{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--zy-primary);color:var(--zy-primary-ink);font-size:14px}
+#chat-band .zy-theme{display:flex;align-items:center;gap:6px;font-size:13px}
+#chat-band .zy-theme button{border:1px solid rgba(255,255,255,.7);background:transparent;color:inherit;border-radius:6px;padding:2px 12px;font:inherit;cursor:pointer}
+#chat-band .zy-theme button.is-on{background:#fff;color:var(--zy-primary);font-weight:700}
+#chat-col{width:880px;max-width:100%;margin:0 auto;box-sizing:border-box;padding:12px 16px calc(var(--input-h,72px) + 24px)}
+.zy-msg{display:flex;margin:14px 0}
+.zy-msg-user{justify-content:flex-end}
+.zy-msg-ai{justify-content:flex-start}
+.zy-bubble-user{background:var(--zy-primary);color:var(--zy-primary-ink);border-radius:var(--zy-radius);padding:.6em 1em;max-width:70%;font-size:var(--zy-font-size)}
+.zy-bubble-ai{background:var(--zy-card-bg);border:1px solid var(--zy-card-border);border-radius:var(--zy-radius);padding:12px 16px;width:100%;box-sizing:border-box;color:var(--zy-ink);font-size:var(--zy-font-size)}
+.zy-bubble-text{margin:0 0 6px;line-height:1.6}
+.zy-bubble-meta{font-size:12px;color:var(--zy-muted);margin-top:6px}
+.zy-pending{color:var(--zy-muted)}
+#chat-input{position:fixed;left:0;right:0;bottom:0;background:var(--zy-card-bg);border-top:1px solid var(--zy-card-border);padding:12px 16px;box-sizing:border-box}
+#chat-input .in{width:880px;max-width:100%;margin:0 auto;display:flex;gap:8px}
+#chat-input input{flex:1;font:inherit;font-size:var(--zy-font-size);padding:.6em .9em;border:1px solid var(--zy-card-border);border-radius:var(--zy-radius-s);background:#fff;color:var(--zy-ink)}
+#chat-input button{font:inherit;font-weight:700;border:0;cursor:pointer;background:var(--zy-primary);color:var(--zy-primary-ink);border-radius:var(--zy-radius-s);padding:.6em 1.4em}

@@ -1,0 +1,12 @@
+/* テーマ a（青・角は小さめ）。部品は --zy-* と --a2ui-* だけを読むので、このファイルを差し替えると見た目が変わる */
+.a2ui-container{
+  --zy-primary:#2f6fb5;--zy-primary-hover:#255a94;--zy-primary-ink:#fff;
+  --zy-star:#f2a516;--zy-star-off:#ddd8cc;--zy-ink:#222;--zy-muted:#777;
+  --zy-card-bg:#fff;--zy-card-border:#e4e0d6;--zy-shadow:0 1px 4px rgba(0,0,0,.08);
+  --zy-radius:10px;--zy-photo-radius:6px;--zy-radius-s:8px;--zy-font-size:15px;--zy-gap:8px;
+  --zy-tag-bg:#eceae2;--zy-tag-ink:#4a473f;--zy-avatar-bg:#cfe0f3;--zy-avatar-ink:#1f4f86;--zy-photo-bg:#d9d9d9;
+  /* 基本カタログのボタンも同じ主色に */
+  --a2ui-color-primary:var(--zy-primary);--a2ui-color-background:#f7f6f2;
+  --a2ui-button-background:var(--zy-primary);--a2ui-color-on-secondary:#fff;--a2ui-color-secondary-hover:var(--zy-primary-hover);
+  --a2ui-button-border:none;--a2ui-button-border-radius:var(--zy-radius-s);--a2ui-button-font-weight:700;
+}

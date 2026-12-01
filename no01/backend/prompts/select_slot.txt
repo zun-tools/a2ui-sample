@@ -1,0 +1,11 @@
+時間が選ばれ、予約はこちらで確定した。同じ画面を確定の表示（店名・日付・人数・時間・予約番号）に変えてください。予約番号は <<RESV_NO>>。
+画面 "<<SURFACE_ID>>" はもうある。`surface("<<SURFACE_ID>>", update=true)` の後に、変える部品とデータだけを書く。
+--- 利用者がこれまでに書いた文章 ---
+<<USER_TEXTS>>
+--- 画面 "<<SURFACE_ID>>" をこれまでに出した順（作ったときの物と、その後の更新）---
+<<EXPRESS_HISTORY>>
+--- 1回目に届いた action ---
+<<ACTION_PREV>>
+--- 今届いた action ---
+<<ACTION>>
+<<COMMON>>

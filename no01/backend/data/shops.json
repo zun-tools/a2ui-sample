@@ -1,0 +1,5 @@
+[{"id":"zunda-honten","name":"ずんだ亭 本店","area":"仙台","genre":"和食","rating":4.3,"reviews":128,"photo":"/img/shop1.svg"},
+ {"id":"zunda-ekimae","name":"ずんだ亭 駅前店","area":"仙台","genre":"和食","rating":4.1,"reviews":74,"photo":"/img/shop4.svg"},
+ {"id":"sasakama","name":"笹かま食堂","area":"仙台","genre":"和食","rating":4.4,"reviews":91,"photo":"/img/shop5.svg"},
+ {"id":"edamame-bar","name":"枝豆バル","area":"東京","genre":"洋食","rating":4.0,"reviews":56,"photo":"/img/shop2.svg"},
+ {"id":"mochi-sabo","name":"もちもち茶房","area":"仙台","genre":"甘味","rating":4.6,"reviews":203,"photo":"/img/shop3.svg"}]

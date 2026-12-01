@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zunda.example/catalogs/shop/v2/catalog.json",
+  "catalogId": "https://zunda.example/catalogs/shop/v2/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "Zunda Shop Catalog",
+  "instructions": "お店のカードは ShopCard、評価の星は StarRating、口コミ1件は ReviewCard、並べ替えは SortTabs、空き時間は SlotChips で描く。\n日付・人数・条件などを選ばせるときは ChoiceChips で描く。\nSortTabs・SlotChips・ChoiceChips の value には、選んだ値を書き込むデータの場所を結ぶ。\n予約や確定の画面に店を出すときは、ShopCard に onOpen を付けない。\n写真はデータにある URL をそのまま使う。",
+  "components": {
+    "ShopCard": {
+      "type": "object",
+      "description": "お店のカード。写真は枠いっぱい・店名・星と数字・口コミ件数・エリアとジャンルを持つ。ボタンは onOpen があるときだけ出て、押すと onOpen の action が出る（文字は buttonLabel・既定「詳しく見る」）。",
+      "properties": {
+        "component": {
+          "const": "ShopCard"
+        },
+        "name": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "area": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "genre": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "rating": {
+          "$ref": "common_types.json#/$defs/DynamicNumber"
+        },
+        "reviews": {
+          "$ref": "common_types.json#/$defs/DynamicNumber"
+        },
+        "photo": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "写真の URL"
+        },
+        "onOpen": {
+          "$ref": "common_types.json#/$defs/Action"
+        },
+        "buttonLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "ボタンの文字（任意・既定は「詳しく見る」）"
+        }
+      },
+      "required": [
+        "component",
+        "name",
+        "rating",
+        "photo"
+      ]
+    },
+    "StarRating": {
+      "type": "object",
+      "description": "色付きの星5つと数字の評価表示。",
+      "properties": {
+        "component": {
+          "const": "StarRating"
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "0〜5"
+        }
+      },
+      "required": [
+        "component",
+        "value"
+      ]
+    },
+    "ReviewCard": {
+      "type": "object",
+      "description": "口コミ1件のカード（アバター・投稿者・日付・星・本文・任意の写真）。",
+      "properties": {
+        "component": {
+          "const": "ReviewCard"
+        },
+        "author": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "stars": {
+          "$ref": "common_types.json#/$defs/DynamicNumber"
+        },
+        "date": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "photo": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "写真があるときだけ"
+        }
+      },
+      "required": [
+        "component",
+        "author",
+        "stars",
+        "date",
+        "text"
+      ]
+    },
+    "SortTabs": {
+      "type": "object",
+      "description": "タブ型の並べ替え。タブを押すと value のパスへ選んだ options の value が書き込まれ、onChange の action が出る。",
+      "properties": {
+        "component": {
+          "const": "SortTabs"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "選ばれている value を結ぶデータパス（{\"@path\":...}）"
+        },
+        "onChange": {
+          "$ref": "common_types.json#/$defs/Action"
+        }
+      },
+      "required": [
+        "component",
+        "options",
+        "value",
+        "onChange"
+      ]
+    },
+    "SlotChips": {
+      "type": "object",
+      "description": "横並びの時間ボタン。押すと value のパスへ選んだ時間が書き込まれ、onSelect の action が出る（context で value と同じパスを読めば選んだ時間が届く）。",
+      "properties": {
+        "component": {
+          "const": "SlotChips"
+        },
+        "slots": {
+          "$ref": "common_types.json#/$defs/DynamicStringList",
+          "description": "時間の文字列の配列、またはそのデータパス"
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "選ばれた時間を書き込むデータパス（{\"@path\":...}）"
+        },
+        "onSelect": {
+          "$ref": "common_types.json#/$defs/Action"
+        }
+      },
+      "required": [
+        "component",
+        "slots",
+        "onSelect"
+      ]
+    },
+    "ChoiceChips": {
+      "type": "object",
+      "description": "押せるチップで1つを選ばせる（日付・人数など）。選ばれたチップは主色で塗られる。押すと value のパスへ選んだ options の value が書き込まれるだけで、action は出ない。",
+      "properties": {
+        "component": {
+          "const": "ChoiceChips"
+        },
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "見出し（任意）"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "選ばれている value を結ぶデータパス（{\"@path\":...}）"
+        }
+      },
+      "required": [
+        "component",
+        "options",
+        "value"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/ShopCard"
+        },
+        {
+          "$ref": "#/components/StarRating"
+        },
+        {
+          "$ref": "#/components/ReviewCard"
+        },
+        {
+          "$ref": "#/components/SortTabs"
+        },
+        {
+          "$ref": "#/components/SlotChips"
+        },
+        {
+          "$ref": "#/components/ChoiceChips"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

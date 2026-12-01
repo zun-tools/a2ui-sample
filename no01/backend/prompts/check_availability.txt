@@ -1,0 +1,10 @@
+利用者が予約画面（surfaceId "<<SURFACE_ID>>"）を操作して下の action が届きました。
+空き時間の台帳で、選ばれた店・日付・人数の空き時間を調べ、同じ画面に空き時間をボタンで並べてください（台帳にある時間だけ。無ければ「空きがありません」）。
+画面 "<<SURFACE_ID>>" はもうある。`surface("<<SURFACE_ID>>", update=true)` の後に、変える部品とデータだけを書く。
+--- 利用者がこれまでに書いた文章 ---
+<<USER_TEXTS>>
+--- さっき出した画面（<<SURFACE_ID>>）---
+<<SURFACE_EXPRESS>>
+--- 届いた action ---
+<<ACTION>>
+<<COMMON>>
